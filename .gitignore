@@ -1,0 +1,9 @@
+node_modules/
+dist/
+build/
+native/core/build/
+native/core/_deps/
+*.nuc
+*.log
+.DS_Store
+Thumbs.db
