@@ -22,12 +22,12 @@ import java.io.ByteArrayInputStream
  * Consumer apps only need:
  *   class MainActivity : NucleusActivity()
  *
- * Automatically discovers the bundled *.nuc archive inside assets/, enforces permissions,
- * intercepts nucleus:// and https://nucleus.app/* requests, streams captured photos via
+ * Automatically discovers the bundled .nuc archive inside assets/, enforces permissions,
+ * intercepts nucleus:// and https://nucleus.app/ requests, streams captured photos via
  * __nucleus_media/<id>, and wires the native Alert/Notify/Camera capabilities bridge.
  */
 open class NucleusActivity : Activity() {
-    /** Override to pin a specific archive filename in assets/, or leave null to auto-detect *.nuc. */
+    /** Override to pin a specific archive filename in assets/, or leave null to auto-detect .nuc. */
     protected open val archiveName: String? = null
 
     /** Override to restrict enabled capabilities; default allows core capabilities. */
