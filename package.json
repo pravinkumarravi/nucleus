@@ -1,19 +1,51 @@
 {
   "name": "nucleus",
   "version": "0.1.0",
-  "private": true,
   "type": "module",
+  "description": "Framework-agnostic cross-platform application framework powered by QuickJS-ng + libuv, webview/webview, and .nuc binary archives.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pravinkumarravi/nucleus.git"
+  },
+  "license": "MIT",
   "packageManager": "pnpm@12.31.0",
   "workspaces": [
     "packages/*"
   ],
-  "scripts": {
-    "build": "pnpm -r build",
-    "typecheck": "pnpm -r typecheck",
-    "test": "pnpm --filter @nucleus/cli test && pnpm --filter @nucleus/sdk test",
-    "clean": "pnpm -r clean"
+  "bin": {
+    "nucleus": "./packages/cli/dist/bin.js"
   },
-  "devDependencies": {
+  "exports": {
+    "./sdk": {
+      "types": "./packages/sdk/dist/index.d.ts",
+      "import": "./packages/sdk/dist/index.js"
+    },
+    "./vite-plugin": {
+      "types": "./packages/vite-plugin/dist/index.d.ts",
+      "import": "./packages/vite-plugin/dist/index.js"
+    },
+    "./cli": {
+      "types": "./packages/cli/dist/index.d.ts",
+      "import": "./packages/cli/dist/index.js"
+    }
+  },
+  "files": [
+    "packages/sdk/dist",
+    "packages/cli/dist",
+    "packages/cli/templates",
+    "packages/vite-plugin/dist",
+    "core",
+    "android",
+    "ios"
+  ],
+  "scripts": {
+    "build": "tsc -p packages/sdk/tsconfig.json && tsc -p packages/cli/tsconfig.json && tsc -p packages/vite-plugin/tsconfig.json",
+    "prepare": "npm run build",
+    "typecheck": "tsc -p packages/sdk/tsconfig.json --noEmit && tsc -p packages/cli/tsconfig.json --noEmit && tsc -p packages/vite-plugin/tsconfig.json --noEmit",
+    "test": "node --test packages/cli/dist/test/*.test.js && node --test packages/sdk/dist/test/*.test.js",
+    "clean": "node -e \"import('node:fs').then(f=>{f.rmSync('packages/sdk/dist',{recursive:true,force:true});f.rmSync('packages/cli/dist',{recursive:true,force:true});f.rmSync('packages/vite-plugin/dist',{recursive:true,force:true});})\""
+  },
+  "dependencies": {
     "@types/node": "^22.15.0",
     "typescript": "^5.8.3"
   }
